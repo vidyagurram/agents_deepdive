@@ -26,7 +26,7 @@ def get_discount(price:float, discount_tier:str)->float:
     discount = discount_types.get(discount_tier,0)
     return round(price * (1-discount/100),2)
 
-@traceable(name="Langchain Agent Loop")
+#@traceable(name="Langchain Agent Loop")
 def run_agent(question:str):
     tools = [get_product_price, get_discount]
     tools_dict = {t.name:t for t in tools}
